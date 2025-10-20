@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - عيادة سما لطب الأسنان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2a7cc7;
+            --secondary-color: #30b6d1;
+            --accent-color: #1a5c9c;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --gradient: linear-gradient(135deg, #2a7cc7 0%, #30b6d1 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            background: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.3s ease;
+            z-index: -1;
+            border-radius: 25px;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .services-hero {
+            background: linear-gradient(rgba(42, 124, 199, 0.9), rgba(48, 182, 209, 0.9)), 
+                        url('https://images.pexels.com/photos/6627520/pexels-photo-6627520.jpeg') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 2rem;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .services-content {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .service-card i {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .service-details {
+            display: none;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        .service-details.active {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            text-align: right;
+        }
+
+        .booking-banner {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 4rem 0;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر واتساب عائم -->
+    <div class="floating-whatsapp" onclick="openWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>عيادة سما لطب الأسنان</h1>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> 0551234567</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">الرئيسية</a>
+            <a href="about.html">من نحن</a>
+            <a href="services.html">الخدمات</a>
+            <a href="team.html">فريق العمل</a>
+            <a href="contact.html">اتصل بنا</a>
+            <a href="appointment.html">حجز موعد</a>
+        </div>
+    </nav>
+
+    <section class="services-hero">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem;">خدماتنا المتكاملة</h2>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">أفضل رعاية طبية بأحدث التقنيات العالمية</p>
+    </section>
+
+    <section class="services-content">
+        <h2 class="section-title">خدمات العيادة</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 3rem; font-size: 1.1rem;">
+            نقدم مجموعة شاملة من خدمات طب الأسنان لتلبية جميع احتياجاتكم بجودة عالية وأسعار مناسبة
+        </p>
+
+        <div class="services-grid">
+            <div class="service-card" onclick="toggleServiceDetails('service1')">
+                <i class="fas fa-tooth"></i>
+                <h3>علاج الأسنان العام</h3>
+                <p>تشخيص وعلاج مشاكل الأسنان المختلفة باستخدام أحدث التقنيات</p>
+                <div class="price">يبدأ من 200 ريال</div>
+                <button class="cta-button" style="background: var(--gradient); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer;">احجز الآن</button>
+            </div>
+
+            <div class="service-card" onclick="toggleServiceDetails('service2')">
+                <i class="fas fa-teeth"></i>
+                <h3>تقويم الأسنان</h3>
+                <p>تنظيم الأسنان وتحسين الإطباق للحصول على ابتسامة مثالية</p>
+                <div class="price">يبدأ من 5000 ريال</div>
+                <button class="cta-button" style="background: var(--gradient); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer;">احجز الآن</button>
+            </div>
+
+            <div class="service-card" onclick="toggleServiceDetails('service3')">
+                <i class="fas fa-smile"></i>
+                <h3>تبييض الأسنان</h3>
+                <p>جلسات تبييض متقدمة لاستعادة بياض الأسنان الطبيعي</p>
+                <div class="price">يبدأ من 800 ريال</div>
+                <button class="cta-button" style="background: var(--gradient); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer;">احجز الآن</button>
+            </div>
+
+            <div class="service-card" onclick="toggleServiceDetails('service4')">
+                <i class="fas fa-teeth-open"></i>
+                <h3>زراعة الأسنان</h3>
+                <p>حلول دائمة ومتقدمة لاستبدال الأسنان المفقودة</p>
+                <div class="price">يبدأ من 3000 ريال</div>
+                <button class="cta-button" style="background: var(--gradient); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer;">احجز الآن</button>
+            </div>
+
+            <div class="service-card" onclick="toggleServiceDetails('service5')">
+                <i class="fas fa-baby"></i>
+                <h3>طب أسنان الأطفال</h3>
+                <p>رعاية متخصصة وشاملة لأسنان الأطفال بتقنيات حديثة</p>
+                <div class="price">يبدأ من 150 ريال</div>
+                <button class="cta-button" style="background: var(--gradient); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer;">احجز الآن</button>
+            </div>
+
+            <div class="service-card" onclick="toggleServiceDetails('service6')">
+                <i class="fas fa-tooth"></i>
+                <h3>جراحة الفم والأسنان</h3>
+                <p>إجراء جراحات الفم والأسنان المختلفة بمهارة عالية</p>
+                <div class="price">يبدأ من 400 ريال</div>
+                <button class="cta-button" style="background: var(--gradient); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer;">احجز الآن</button>
+            </div>
+        </div>
+
+        <!-- تفاصيل الخدمات -->
+        <div id="service1" class="service-details">
+            <h3>تفاصيل علاج الأسنان العام</h3>
+            <ul style="text-align: right; margin: 1rem 0; padding-right: 1.5rem;">
+                <li>فحص وتشخيص شامل</li>
+                <li>علاج التسوس والحشوات</li>
+                <li>علاج جذور الأسنان</li>
+                <li>تركيب التيجان والجسور</li>
+                <li>علاج أمراض اللثة</li>
+            </ul>
+        </div>
+
+        <div id="service2" class="service-details">
+            <h3>تفاصيل تقويم الأسنان</h3>
+            <ul style="text-align: right; margin: 1rem 0; padding-right: 1.5rem;">
+                <li>تقويم معدني تقليدي</li>
+                <li>تقويم شفاف (إنفزلاين)</li>
+                <li>تقويم داخلي (لساني)</li>
+                <li>تقويم وقائي للأطفال</li>
+                <li>متابعة دورية شهرية</li>
+            </ul>
+        </div>
+
+        <div class="booking-banner">
+            <h3 style="margin-bottom: 1rem;">هل تحتاج إلى استشارة مجانية؟</h3>
+            <p style="margin-bottom: 2rem;">فريقنا الطبي جاهز للإجابة على جميع استفساراتكم</p>
+            <button onclick="window.location.href='appointment.html'" style="background: white; color: var(--primary-color); border: none; padding: 1rem 2rem; border-radius: 25px; font-size: 1.1rem; font-weight: bold; cursor: pointer;">
+                احجز استشارة مجانية
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن العيادة</h3>
+                <p>نحن نقدم أفضل خدمات طب الأسنان بأعلى معايير الجودة والاحترافية.</p>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="index.html">الرئيسية</a><br>
+                <a href="services.html">الخدمات</a><br>
+                <a href="appointment.html">حجز موعد</a>
+            </div>
+            <div class="footer-section">
+                <h3>معلومات الاتصال</h3>
+                <p><i class="fas fa-map-marker-alt"></i> الرياض، حي الربيع</p>
+                <p><i class="fas fa-phone"></i> 0551234567</p>
+                <p><i class="fas fa-envelope"></i> info@sama-dental.com</p>
+            </div>
+        </div>
+        <p>&copy; 2024 عيادة سما لطب الأسنان. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // دالة فتح واتساب
+        function openWhatsApp() {
+            const phone = "0551234567";
+            const message = "مرحباً، أريد الاستفسار عن خدمات العيادة";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // تبديل تفاصيل الخدمات
+        function toggleServiceDetails(serviceId) {
+            const details = document.getElementById(serviceId);
+            const allDetails = document.querySelectorAll('.service-details');
+            
+            allDetails.forEach(detail => {
+                if (detail.id !== serviceId) {
+                    detail.classList.remove('active');
+                }
+            });
+            
+            details.classList.toggle('active');
+        }
+
+        // ظهور العناصر عند التمرير
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.service-card');
+            
+            elements.forEach((element, index) => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    setTimeout(() => {
+                        element.style.opacity = "1";
+                        element.style.transform = "translateY(0)";
+                    }, index * 100);
+                }
+            });
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إعداد الرسوم المتحركة الأولية
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.style.opacity = "0";
+                card.style.transform = "translateY(30px)";
+            });
+
+            // إضافة مستمع للتمرير
+            window.addEventListener('scroll', handleScrollAnimation);
+
+            // تشغيل مرة أولى
+            handleScrollAnimation();
+        });
+
+        // إضافة خدمة إلى سلة الحجوزات
+        function addToCart(serviceName, price) {
+            const cart = JSON.parse(localStorage.getItem('dentalCart') || '[]');
+            cart.push({ serviceName, price, date: new Date().toISOString() });
+            localStorage.setItem('dentalCart', JSON.stringify(cart));
+            
+            alert(`تم إضافة ${serviceName} إلى سلة الحجوزات`);
+        }
+
+        // إرفاق الأحداث لأزرار الحجز
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.cta-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const serviceName = this.closest('.service-card').querySelector('h3').textContent;
+                    const price = this.closest('.service-card').querySelector('.price').textContent;
+                    addToCart(serviceName, price);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

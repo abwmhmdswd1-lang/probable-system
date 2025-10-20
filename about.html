@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن - عيادة سما لطب الأسنان</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2a7cc7;
+            --secondary-color: #30b6d1;
+            --accent-color: #1a5c9c;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --gradient: linear-gradient(135deg, #2a7cc7 0%, #30b6d1 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            background: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.3s ease;
+            z-index: -1;
+            border-radius: 25px;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .about-hero {
+            background: linear-gradient(rgba(42, 124, 199, 0.9), rgba(48, 182, 209, 0.9)), 
+                        url('https://images.pexels.com/photos/7578804/pexels-photo-7578804.jpeg') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 2rem;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .mission-card, .vision-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::before, .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .mission-card i, .vision-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            background: var(--white);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            width: calc(50% - 3rem);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-right: auto;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: auto;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--gradient);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -40px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -40px;
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+            
+            .timeline-item::before {
+                left: -40px !important;
+                right: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زر واتساب عائم -->
+    <div class="floating-whatsapp" onclick="openWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>عيادة سما لطب الأسنان</h1>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> 0551234567</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">الرئيسية</a>
+            <a href="about.html">من نحن</a>
+            <a href="services.html">الخدمات</a>
+            <a href="team.html">فريق العمل</a>
+            <a href="contact.html">اتصل بنا</a>
+            <a href="appointment.html">حجز موعد</a>
+        </div>
+    </nav>
+
+    <section class="about-hero">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem;">قصتنا و رحلتنا</h2>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">أكثر من 15 عاماً من التميز في عالم طب الأسنان</p>
+    </section>
+
+    <section class="about-content">
+        <h2 class="section-title">من نحن</h2>
+        
+        <div style="background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow); margin-bottom: 4rem;">
+            <p style="font-size: 1.1rem; line-height: 1.8; text-align: right; margin-bottom: 2rem;">
+                تأسست عيادة سما لطب الأسنان عام 2009 بهدف تقديم خدمات طبية متميزة في مجال طب وتجميل الأسنان. 
+                نحن نؤمن بأن الابتسامة الصحية والجميلة هي حق لكل إنسان، ونسعى جاهدين لتوفير أفضل رعاية طبية 
+                باستخدام أحدث التقنيات العالمية.
+            </p>
+            
+            <p style="font-size: 1.1rem; line-height: 1.8; text-align: right;">
+                على مر السنين، كسبنا ثقة آلاف المرضى من خلال التزامنا بمعايير الجودة العالمية والرعاية الشاملة 
+                التي نقدمها. فريقنا الطبي يتكون من نخبة من الأطباء الاستشاريين والأخصائيين الحاصلين على أعلى 
+                المؤهلات العلمية والشهادات الدولية.
+            </p>
+        </div>
+
+        <div class="mission-vision">
+            <div class="mission-card">
+                <i class="fas fa-bullseye"></i>
+                <h3>رسالتنا</h3>
+                <p>تقديم رعاية طبية شاملة ومتميزة في مجال طب الأسنان، باستخدام أحدث التقنيات وبتكلفة مناسبة، 
+                   لضمان صحة فم وأسنان مثالية لجميع المرضى.</p>
+            </div>
+            
+            <div class="vision-card">
+                <i class="fas fa-eye"></i>
+                <h3>رؤيتنا</h3>
+                <p>أن نكون العيادة الرائدة في مجال طب الأسنان على مستوى المنطقة، من خلال الابتكار المستمر 
+                   والتميز في الخدمة والرعاية الطبية.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">رحلتنا عبر الزمن</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>2009 - التأسيس</h3>
+                <p>تأسيس العيادة بفريق طبي مكون من 3 أطباء متخصصين</p>
+            </div>
+            
+            <div class="timeline-item">
+                <h3>2012 - التوسع الأول</h3>
+                <p>توسعة العيادة وإضافة قسم جديد لتقويم الأسنان</p>
+            </div>
+            
+            <div class="timeline-item">
+                <h3>2015 - الاعتمادات</h3>
+                <p>الحصول على الاعتماد الدولي لجودة الخدمات الطبية</p>
+            </div>
+            
+            <div class="timeline-item">
+                <h3>2020 - التكنولوجيا</h3>
+                <p>دمج أحدث تقنيات المسح الضوئي والطباعة ثلاثية الأبعاد</p>
+            </div>
+            
+            <div class="timeline-item">
+                <h3>2024 - التميز</h3>
+                <p>وصول عدد المرضى إلى أكثر من 5000 مريض راضي</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن العيادة</h3>
+                <p>نحن نقدم أفضل خدمات طب الأسنان بأعلى معايير الجودة والاحترافية.</p>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="index.html">الرئيسية</a><br>
+                <a href="services.html">الخدمات</a><br>
+                <a href="appointment.html">حجز موعد</a>
+            </div>
+            <div class="footer-section">
+                <h3>معلومات الاتصال</h3>
+                <p><i class="fas fa-map-marker-alt"></i> الرياض، حي الربيع</p>
+                <p><i class="fas fa-phone"></i> 0551234567</p>
+                <p><i class="fas fa-envelope"></i> info@sama-dental.com</p>
+            </div>
+        </div>
+        <p>&copy; 2024 عيادة سما لطب الأسنان. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // دالة فتح واتساب
+        function openWhatsApp() {
+            const phone = "0551234567";
+            const message = "مرحباً، أريد الاستفسار عن خدمات العيادة";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // ظهور العناصر عند التمرير
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.timeline-item, .mission-card, .vision-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = "1";
+                    element.style.transform = "translateY(0)";
+                    element.style.transition = "all 0.6s ease";
+                }
+            });
+        }
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إعداد الرسوم المتحركة الأولية
+            document.querySelectorAll('.timeline-item, .mission-card, .vision-card').forEach(item => {
+                item.style.opacity = "0";
+                item.style.transform = "translateY(30px)";
+            });
+
+            // إضافة مستمع للتمرير
+            window.addEventListener('scroll', handleScrollAnimation);
+
+            // تشغيل مرة أولى
+            handleScrollAnimation();
+        });
+
+        // تأثير الكتابة للنص الترحيبي
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                }
+            }
+            typing();
+        }
+
+        // تشغيل تأثير الكتابة عند التحميل
+        window.onload = function() {
+            const welcomeText = document.querySelector('.about-hero h2');
+            if (welcomeText) {
+                const originalText = welcomeText.textContent;
+                typeWriter(welcomeText, originalText);
+            }
+        };
+    </script>
+</body>
+</html>
